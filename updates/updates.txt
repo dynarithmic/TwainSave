@@ -1,5 +1,17 @@
 TwainSave version changes
 
+1.7.0
+
+- Add following TIFF formats to --filetype option:
+    tif8 (TIFF CCITT RLE compression)
+    tif9 (TIFF CCITT RLEW word-aligned compression)
+    btif8 (Big TIFF CCITT RLE compression)
+    btif9 (TIFF CCITT RLEW word-aligned compression)
+
+- Use language specified by the --language option when outputting diagnostic information
+  and return codes in the console window.
+
+
 1.6.0
 
 - Add JPEG-XL (--filetype jxl) and JPEG-XR (--filetype jxr) file formats.
