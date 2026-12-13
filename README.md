@@ -18,7 +18,7 @@ To get started,
 
 4) The 32-bit **twainsave.exe** is exactly the same as the 32-bit **twainsave-opensource.exe**, likewise the 64-bit **twainsave64.exe** is exactly the same executable as the 64 bit **twainsave-opensource.exe**.  The reason for the similar files is that the original help documentation referred to **twainsave.exe** and **twainsave64.exe** and not **twainsave-opensource.exe**.  
 
-5) To get help for **Twainsave**:<br>
+5) To get help for **TwainSave**:<br>
     a) issue the **--help** option to list the various options available.  For example:<br>
     `twainsave --help`<br>
     or<br>
@@ -38,7 +38,7 @@ No separate Visual C++ Redistributable installation is normally necessary when u
 If you build TwainSave from source or distribute only selected files, you may need to install the latest supported [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170) for the appropriate architecture ([x86](https://aka.ms/vs/17/release/vc_redist.x86.exe) or [x64](https://aka.ms/vs/17/release/vc_redist.x64.exe)).  For best compatibility, keep the supplied runtime DLLs in the same directory as the TwainSave executable.  
 
 ----
-The current open source TwainSave version is **1.6.0**.
+The current open source TwainSave version is **1.7.0**.
 
 ----
 
@@ -80,18 +80,39 @@ will write the details to the file **details.log**
 
        would be a randomly generated pdf file.
 
-7) The **--filetype** command now supports four additional image formats: **SVG**, **SVGZ**, **JPEG-XL**, and **JPEG-XR**. The corresponding command-line options are:
+7) The **--filetype** command now supports additional image formats: **SVG**, **SVGZ**, **JPEG-XL**, **JPEG-XR**, and **TIFF with CCITT RLE compression**. The corresponding command-line options are:
 
 - **SVG**: `--filetype svg`
 - **SVGZ**: `--filetype svgz`
 - **JPEG-XL**: `--filetype jxl`
 - **JPEG-XR**: `--filetype jxr`
-
+- **TIFF-CCITTRLE**: `--filetype tif8`
+- **TIFF-CCITTRLE (word-aligned)**: `--filetype tif9`
+- **Big TIFF-CCITTRLE**: `--filetype btif8`
+- **Big TIFF-CCITTRLE (word-aligned)**: `--filetype btif9`
  
 ----------
 ----------
 
+## Acknowledgment of TwainSave
+
+If you develop an application, graphical user interface (GUI), or other software product that utilizes TwainSave as its underlying scanning utility, we kindly request that you acknowledge the use of TwainSave in your application.
+
+This acknowledgment may appear in the application's About dialog, documentation, credits, or other appropriate location accessible to the end user.
+
+Suggested acknowledgment:
+
+**Scanning functionality powered by TwainSave from Dynarithmic Software.**
+
+https://www.dynarithmic.com/
+
+This acknowledgment is appreciated but is not an additional condition of the Apache License, Version 2.0.
+
+--------
+--------
+
 ## Building TwainSave from source
+
 
 TwainSave uses CMake and Microsoft Visual Studio for building the application from source.
 
