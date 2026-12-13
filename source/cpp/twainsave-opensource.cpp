@@ -76,7 +76,6 @@ int main(int argc, char *argv[])
     bool dllGood = true;
     auto retval = ts_app.parse_options(argc, argv);
     auto& allOptions = ts_app.get_scanner_options();
-    ts_app.load_language_strings();
 
     VersionNumbers verNumbers;
     verNumbers.DLLName = WIDEN(DTWAIN_DLLNAME);
@@ -109,12 +108,14 @@ int main(int argc, char *argv[])
     auto retcode = allOptions.get_return_code();
     std::wstring retcode_error = ts_app.get_resource_string(retcode).second;
     std::wstring retcode_wide_error;
+    std::wstring retcode_str = ts_app.get_resource_string(RETURN_TWAINSAVE_RETURNCODE_MSG).second;
+    std::wstring pressanykey_str = ts_app.get_resource_string(RETURN_PRESSANYKEY_MSG).second;
     if (!allOptions.m_strDTWAINError.empty())
         retcode_wide_error = allOptions.m_strDTWAINError;
     if (allOptions.m_bNoConsole && !allOptions.m_bNoPause)
     {
         // display a pause message
-        std::wstring s = WIDEN("TwainSave returned code: ") + std::to_wstring(retcode);
+        std::wstring s = retcode_str + L": " + std::to_wstring(retcode);
         std::wstring s2 = WIDEN(": ") + std::wstring(WIDEN(DTWAIN_DLLNAME));
         if (retcode != RETURN_DTWAINDLL_NOT_FOUND)
             s2.clear();
@@ -126,7 +127,7 @@ int main(int argc, char *argv[])
         {
             actual_error = retcode_wide_error;
         }
-        s += WIDEN(" (") + actual_error + s2 + s3 + WIDEN(")\nPress any key to continue...");
+        s += WIDEN(" (") + actual_error + s2 + s3 + WIDEN(")\n") + pressanykey_str;
         WriteUnicodeConsole(s, true);
         DWORD d;
         char buffer[10];
@@ -134,7 +135,7 @@ int main(int argc, char *argv[])
     }
     else
     {
-        std::wstring s = L"TwainSave returned code: " + std::to_wstring(retcode);
+        std::wstring s = retcode_str + L": " + std::to_wstring(retcode);
         std::wstring s2 = L": ";
         s2 += WIDEN(DTWAIN_DLLNAME);
         if (retcode != RETURN_DTWAINDLL_NOT_FOUND)
@@ -147,7 +148,7 @@ int main(int argc, char *argv[])
         {
             actual_error = retcode_wide_error;
         }
-        s += WIDEN(" (") + actual_error + s2 + s3 + WIDEN(")\nPress any key to continue...");
+        s += WIDEN(" (") + actual_error + s2 + s3 + WIDEN(")\n") + pressanykey_str;
         WriteUnicodeConsole(s, true);
     }
     return retcode;

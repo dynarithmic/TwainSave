@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY contains no values
 1018 Invalid image file format specified
 1019 Invalid Dib page
-1020 Source is currently acquiring an image
+1020 Cannot end TWAIN Session.  TWAIN Source is currently acquiring images or user interface is active.
 1021 Invalid parameter was passed
 1022 Invalid Range specified: Check upper/lower limits or step size
 1023 TWAIN user interface could not be started.  Device error or Acquire must have a user interface.
@@ -83,7 +83,7 @@
 1066 Duplicate resource ID found
 1067 Unavailable extended image info value
 1068 Invalid bitmap returned by TWAIN Source (TWAINDSM 2.x)
-1069 No images acquired.
+1069 No images acquired.  Acquisition was canceled.
 1070 Image resample error
 1071 Unknown TWAIN Return Code
 1072 Unknown TWAIN Condition Code
@@ -111,7 +111,9 @@
 1094 A JPEG XL DLL or dependency is missing, has an invalid format, or incompatible architecture.
 1095 The JPEG XL library is already loaded within the DTWAIN DLL process space.
 1096 An invalid file path was specified.
-
+1097 DTWAIN could not register its internal Windows notification message. The TWAIN session could not be started.
+1098 Custom language resource is currently in use
+1099 Custom language resource is not loaded
 1100 TWAIN Condition Code: Could not complete operation.  Insufficient Memory.
 1101 TWAIN Condition Code: No Error
 1102 TWAIN Condition Code: Unknown cause of failure
@@ -152,7 +154,7 @@
 2009 Invalid JPEG format
 2010 Invalid Device Context
 2011 Invalid DIB
-2012  
+2012
 2013 No resource error
 2014  
 2015 Invalid PNG file
@@ -237,6 +239,8 @@
 2105 Invalid OCR pixel type
 2106 Invalid OCR bit depth
 2107 OCR Recognition error
+2108 One or more OCR engines had a shutdown failure
+2109 OCR engine initialization failure
 2500 Could not open TWAIN source
 2501 Could not close TWAIN source
 2502 Invalid Image Information on acquiring image
@@ -245,6 +249,11 @@
 2505 Invalid PDF Text Element
 2506 Capability was not set.  Invalid values were used.
 2507 Capability cannot be negotiated in current state.
+2508 Capability values could not be retrieved.
+2509 Error opening custom language resource file. 
+2510 Error saving image page
+2511 Error saving image file
+2512 No barcodes found
 3000 Select Source
 3001 &Select
 3002 &Cancel
@@ -285,6 +294,12 @@
 10005 Could not remove subclass from user window
 10006 Device type and TWAIN required type do not match.
 10007 Warning: File compression type is unknown, or does not match the chosen image type.
+10008 Success
+10009 Language resource successfully loaded
+10010 Information
+10011 Images acquired
+10012 Blank page was discarded
+10013 Failure
 9500 TWAIN Condition Code: No Error
 9501 TWAIN Condition Code: Unknown cause of failure
 9502 TWAIN Condition Code: Could not complete operation.  Insufficient Memory.
@@ -325,3 +340,51 @@
 9609 TWAIN Return Code: TWRC_DATANOTAVAILABLE 
 9610 TWAIN Return Code: TWRC_BUSY             
 9611 TWAIN Return Code: TWRC_SCANNERLOCKED    
+80000 TwainSave ran successfully.
+80001 File name was not specified.  The TwainSave command-line is missing the --filename option.
+80002 Could not start TWAIN system.
+80003 Could not start TWAIN device.  If the --selectdefault command was used to open the TWAIN device, the default device (TWAIN driver or hardware) is faulty.
+80004 Could not save file successfully.
+80005 Bad or illegal command-line argument(s).
+80006 User cancelled TwainSave by not selecting a device.
+80007 Error in starting the acquisition process from the device.
+80008 Device does not support Black/White, Grayscale, RGB, Palette, CMY, or CMYK images.
+80009 Console not available.  Use -noconsole option.
+80010 TwainSave has timed out due to no paper being placed in feeder within specified time frame.  See --nouiwait and --nouiwaittime for more information.
+80011 TwainSave user interface could not be enabled.
+80012 TwainSave exited due to file already existing.  This return code will occur if --overwritemode 2 is specified.
+80013 Device does not support the mode 2 file type specified.  See --filetype for mode 2 file types.
+80014 Device does not support the --uionly mode.
+80015 Command File specified by -@ was not found
+80016 Command File specified by -@ could not be opened
+80017 Invalid argument for --filetype was given
+80018 Invalid --unitofmeasure specified.
+80019 Invalid --papersize specified.
+80020 Invalid --color specified.
+80021 Invalid --orientation specified.
+80022 Invalid --jobcontrol specified.
+80023 
+80024 Twainsave broker error
+80025 DTWAIN DLL not found or could not be loaded.
+80026 Missing, corrupted or invalid twaininfo.txt file.
+80027 Could not find or open dtwain32.ini or dtwain64.ini file.
+80028 DTWAIN DLL version is not valid.
+80029 DTWAIN DLL name: %1 | Found version: %2 | Required version: %3
+80030 Generating details listing for TWAIN Source %1 ...
+80031 A JPEG XL DLL or dependency is missing, has an invalid format, or incompatible architecture.
+80032 TwainSave return code
+80033 Press any key to continue...
+80034 The following device-dependent option list was generated for device
+80035 Supported option(s)
+80036 Unsupported option(s)
+80037 The device does support the value
+80038 The device does not support the value
+80039 Supported value(s)
+80040 Checking if device supports option
+80041 The device does support the command
+80042 The device does not support the command
+80043 Testing value
+80044 Minimum Value
+80045 Maximum Value
+80046 Step Value
+80047 Range

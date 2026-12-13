@@ -269,7 +269,6 @@ class twainsave_app
         scanner_options& get_scanner_options() { return s_options; }
 	    parse_return_type parse_options(int argc, char* argv[]);
         parse_return_type parse_config_options(const std::string& filename);
-        void load_language_strings();
         auto& get_callback() { return m_tsCallback; }
         std::pair<bool, std::wstring> get_resource_string(int resourceNum) const;
 };
