@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY değer içermiyor
 1018 Geçersiz görüntü dosyası biçimi belirtildi
 1019 Geçersiz Dib sayfası
-1020 Kaynak şu anda görüntü alıyor
+1020 TWAIN oturumu sonlandırılamıyor. TWAIN kaynağı şu anda görüntü alıyor veya kullanıcı arayüzü etkin.
 1021 Geçersiz parametre iletildi
 1022 Geçersiz Aralık belirtildi: Üst/alt sınırları veya adım boyutunu kontrol edin
 1023 TWAIN kullanıcı arayüzü başlatılamadı. Cihaz hatası oluştu veya görüntü alımı için kullanıcı arayüzü gerekiyor.
@@ -83,7 +83,7 @@
 1066 Yinelenen kaynak kimliği bulundu
 1067 Kullanılamayan genişletilmiş görüntü bilgisi değeri
 1068 TWAIN Kaynağı tarafından döndürülen geçersiz bitmap (TWAINDSM 2.x)
-1069 Görüntü alınmadı.
+1069 Görüntü alınmadı.  Görüntü alma işlemi iptal edildi.
 1070 Görüntü yeniden örnekleme hatası
 1071 Bilinmeyen TWAIN Dönüş Kodu
 1072 Bilinmeyen TWAIN Durum Kodu
@@ -108,6 +108,12 @@
 1091 TWAIN oturumu şu anda aktif
 1092 İşlem TWAIN DSM 2.x veya daha yenisini gerektirir
 1093 TWON_ENUMERATOR kapsayıcısı bu işlem için kullanılmadı.
+1094 Bir JPEG XL DLL'si veya bağımlılığı eksik, geçersiz biçimde ya da uyumsuz mimaride.
+1095 JPEG XL kitaplığı, DTWAIN DLL'sinin işlem adres alanında zaten yüklü.
+1096 Geçersiz bir dosya yolu belirtildi.
+1097 DTWAIN, dahili Windows bildirim mesajını kaydedemedi. TWAIN oturumu başlatılamadı.
+1098 Özel dil kaynağı şu anda kullanımda
+1099 Özel dil kaynağı yüklü değil
 1100 TWAIN Durum Kodu: İşlem tamamlanamadı. Yetersiz Bellek.
 1101 TWAIN Durum Kodu: Hata Yok
 1102 TWAIN Durum Kodu: Bilinmeyen hata nedeni
@@ -213,7 +219,7 @@
 2074 Vista öncesi Windows ICO biçimi için geçersiz bitmap genişliği/yüksekliği
 2075 TWAIN_32.DLL veya belirtilen TWAIN Veri Kaynağı Yöneticisi bulunamadı, bozuk ya da açılamıyor
 2076 TWAINDSM.DLL veya belirtilen TWAIN Veri Kaynağı Yöneticisi bulunamadı, bozuk ya da açılamıyor
-2077 Geçersiz veya mevcut olmayan dizin 
+2077 Geçersiz veya mevcut olmayan dizin
 2078 Dizin oluşturulamadı
 2079 Transym OCR DLL'si bulunamadı veya yüklenemedi.
 2081 Dosya adı belirtilmedi. -f seçeneğini kullanın
@@ -233,6 +239,8 @@
 2105 Geçersiz OCR piksel türü
 2106 Geçersiz OCR bit derinliği
 2107 OCR Tanıma hatası
+2108 Bir veya daha fazla OCR motoru kapatılamadı
+2109 OCR motoru başlatma hatası
 2500 TWAIN kaynağı açılamadı
 2501 TWAIN kaynağı kapatılamadı
 2502 Görüntü alınırken geçersiz görüntü bilgisi
@@ -241,6 +249,11 @@
 2505 Geçersiz PDF Metin Öğesi
 2506 Özellik ayarlanamadı. Geçersiz değerler kullanıldı.
 2507 Mevcut durumda özellik müzakeresi yapılamıyor.
+2508 Özellik değerleri alınamadı.
+2509 Özel dil kaynak dosyası açılırken hata oluştu.
+2510 Görüntü sayfası kaydedilirken hata oluştu
+2511 Görüntü dosyası kaydedilirken hata oluştu
+2512 Barkod bulunamadı
 3000 Kaynak Seç
 3001 &Seç
 3002 &İptal
@@ -255,7 +268,7 @@
 3011 İşlev için bilgi alınırken hata
 3012 Giriş
 3013 Çıkış: DSM'den dönüş kodu
-3014 Şunun için bilgi yok: 
+3014 Şunun için bilgi yok:
 3015 hata kodu döndürüldü
 3016 Hata
 3017 Geçici dosya dizini mevcut değil
@@ -281,6 +294,12 @@
 10005 Kullanıcı penceresinin alt sınıflandırması kaldırılamadı
 10006 Cihaz türü ile TWAIN'in gerektirdiği tür eşleşmiyor.
 10007 Uyarı: Dosya sıkıştırma türü bilinmiyor veya seçilen görüntü türüyle eşleşmiyor.
+10008 Başarılı
+10009 Dil kaynağı başarıyla yüklendi
+10010 Bilgi
+10011 Görüntüler alındı
+10012 Boş sayfa atıldı
+10013 Başarısız
 9500 TWAIN Durum Kodu: Hata Yok
 9501 TWAIN Durum Kodu: Bilinmeyen hata nedeni
 9502 TWAIN Durum Kodu: İşlem tamamlanamadı. Yetersiz Bellek.
@@ -313,11 +332,59 @@
 9601 TWAIN Dönüş Kodu: TWRC_FAILURE
 9602 TWAIN Dönüş Kodu: TWRC_CHECKSTATUS
 9603 TWAIN Dönüş Kodu: TWRC_CANCEL
-9604 TWAIN Dönüş Kodu: TWRC_DSEVENT 
+9604 TWAIN Dönüş Kodu: TWRC_DSEVENT
 9605 TWAIN Dönüş Kodu: TWRC_NOTDSEVENT
-9606 TWAIN Dönüş Kodu: TWRC_XFERDONE         
-9607 TWAIN Dönüş Kodu: TWRC_ENDOFLIST        
-9608 TWAIN Dönüş Kodu: TWRC_INFONOTSUPPORTED 
-9609 TWAIN Dönüş Kodu: TWRC_DATANOTAVAILABLE 
-9610 TWAIN Dönüş Kodu: TWRC_BUSY             
-9611 TWAIN Dönüş Kodu: TWRC_SCANNERLOCKED    
+9606 TWAIN Dönüş Kodu: TWRC_XFERDONE
+9607 TWAIN Dönüş Kodu: TWRC_ENDOFLIST
+9608 TWAIN Dönüş Kodu: TWRC_INFONOTSUPPORTED
+9609 TWAIN Dönüş Kodu: TWRC_DATANOTAVAILABLE
+9610 TWAIN Dönüş Kodu: TWRC_BUSY
+9611 TWAIN Dönüş Kodu: TWRC_SCANNERLOCKED
+80000 TwainSave başarıyla çalıştı.
+80001 Dosya adı belirtilmedi.  TwainSave komut satırında --filename seçeneği eksik.
+80002 TWAIN sistemi başlatılamadı.
+80003 TWAIN aygıtı başlatılamadı.  TWAIN aygıtını açmak için --selectdefault komutu kullanıldıysa, varsayılan aygıt (TWAIN sürücüsü veya donanımı) arızalıdır.
+80004 Dosya başarıyla kaydedilemedi.
+80005 Hatalı veya geçersiz komut satırı bağımsız değişkenleri.
+80006 Kullanıcı bir aygıt seçmediği için TwainSave iptal edildi.
+80007 Aygıttan görüntü alma işlemi başlatılırken hata oluştu.
+80008 Aygıt Siyah/Beyaz, Gri Tonlamalı, RGB, Palet, CMY veya CMYK görüntülerini desteklemiyor.
+80009 Konsol kullanılamıyor.  -noconsole seçeneğini kullanın.
+80010 TwainSave, belirtilen süre içinde besleyiciye kağıt yerleştirilmediği için zaman aşımına uğradı.  Daha fazla bilgi için --nouiwait ve --nouiwaittime seçeneklerine bakın.
+80011 TwainSave kullanıcı arayüzü etkinleştirilemedi.
+80012 TwainSave, dosya zaten mevcut olduğu için çıktı.  Bu dönüş kodu, --overwritemode 2 belirtilirse oluşur.
+80013 Aygıt, belirtilen mod 2 dosya türünü desteklemiyor.  Mod 2 dosya türleri için --filetype seçeneğine bakın.
+80014 Aygıt --uionly modunu desteklemiyor.
+80015 -@ ile belirtilen Komut Dosyası bulunamadı
+80016 -@ ile belirtilen Komut Dosyası açılamadı
+80017 --filetype için geçersiz bağımsız değişken verildi
+80018 Geçersiz --unitofmeasure belirtildi.
+80019 Geçersiz --papersize belirtildi.
+80020 Geçersiz --color belirtildi.
+80021 Geçersiz --orientation belirtildi.
+80022 Geçersiz --jobcontrol belirtildi.
+80023 
+80024 TwainSave aracı hatası
+80025 DTWAIN DLL bulunamadı veya yüklenemedi.
+80026 twaininfo.txt dosyası eksik, bozuk veya geçersiz.
+80027 dtwain32.ini veya dtwain64.ini dosyası bulunamadı ya da açılamadı.
+80028 DTWAIN DLL sürümü geçerli değil.
+80029 DTWAIN DLL adı: %1 | Bulunan sürüm: %2 | Gerekli sürüm: %3
+80030 TWAIN Kaynağı %1 için ayrıntı listesi oluşturuluyor ...
+80031 Bir JPEG XL DLL dosyası veya bağımlılığı eksik, geçersiz biçimde ya da uyumsuz mimaride.
+80032 TwainSave dönüş kodu
+80033 Devam etmek için herhangi bir tuşa basın...
+80034 Aşağıdaki aygıta bağlı seçenek listesi şu aygıt için oluşturuldu:
+80035 Desteklenen seçenekler
+80036 Desteklenmeyen seçenekler
+80037 Aygıt değeri destekliyor
+80038 Aygıt değeri desteklemiyor
+80039 Desteklenen değerler
+80040 Aygıtın seçeneği destekleyip desteklemediği kontrol ediliyor
+80041 Aygıt komutu destekliyor
+80042 Aygıt komutu desteklemiyor
+80043 Değer test ediliyor
+80044 Minimum değer
+80045 Maksimum değer
+80046 Adım değeri
+80047 Aralık

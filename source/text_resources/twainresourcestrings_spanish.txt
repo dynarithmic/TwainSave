@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY no contiene valores
 1018 Se especificó un formato de archivo de imagen no válido
 1019 Página DIB no válida
-1020 La fuente está adquiriendo una imagen
+1020 No se puede finalizar la sesión TWAIN. La fuente TWAIN está adquiriendo imágenes o la interfaz de usuario está activa.
 1021 Se pasó un parámetro no válido
 1022 Rango no válido: compruebe los límites superior e inferior o el tamaño del paso
 1023 No se pudo iniciar la interfaz de usuario de TWAIN. Error del dispositivo o la adquisición requiere una interfaz de usuario.
@@ -83,7 +83,7 @@
 1066 Se encontró un identificador de recurso duplicado
 1067 Valor de información ampliada de imagen no disponible
 1068 La fuente TWAIN devolvió un mapa de bits no válido (TWAINDSM 2.x)
-1069 No se adquirieron imágenes.
+1069 No se adquirieron imágenes.  Se canceló la adquisición.
 1070 Error de remuestreo de imagen
 1071 Código de retorno TWAIN desconocido
 1072 Código de condición TWAIN desconocido
@@ -108,6 +108,13 @@
 1091 La sesión TWAIN está activa actualmente
 1092 La operación requiere TWAIN DSM 2.x o posterior
 1093 El contenedor TWON_ENUMERATOR no se utilizó para esta operación.
+1094 Falta una DLL de JPEG XL o una dependencia, o bien tiene un formato no válido o una arquitectura incompatible.
+1095 La biblioteca JPEG XL ya está cargada en el espacio de proceso de la DLL de DTWAIN.
+1096 Se especificó una ruta de archivo no válida.
+1097 DTWAIN no pudo registrar su mensaje interno de notificación de Windows. No se pudo iniciar la sesión TWAIN.
+1098 El recurso de idioma personalizado está actualmente en uso
+1099 El recurso de idioma personalizado no está cargado
+
 1100 Código de condición TWAIN: No se pudo completar la operación. Memoria insuficiente.
 1101 Código de condición TWAIN: Sin errores
 1102 Código de condición TWAIN: Causa del fallo desconocida
@@ -136,7 +143,7 @@
 1126 Código de condición TWAIN: Falló la operación (documento demasiado claro)
 1127 Código de condición TWAIN: Falló la operación (documento demasiado oscuro)
 1128 Código de condición TWAIN: Falló la operación (la fuente no tiene nada que capturar para transferir)
-2000 
+2000  
 2001 Memoria insuficiente
 2002 No se pudo abrir el archivo
 2003 Error al leer el archivo
@@ -144,39 +151,39 @@
 2005 Se especificó un parámetro no válido para la función de mapa de bits
 2006 Archivo BMP no válido
 2007 Archivo BMP con RLE no válido
-2008 
+2008  
 2009 Formato JPEG no válido
 2010 Contexto de dispositivo no válido
 2011 DIB no válido
-2012 
+2012  
 2013 error del recurso
-2014 
+2014  
 2015 Archivo PNG no válido
 2016 No se pudo crear el archivo PNG
 2017 Error interno
 2018 Fuente tipográfica no válida
-2019 
+2019  
 2020 Archivo TIFF no válido
 2021 No se admite la compresión LZW de TIFF
 2022 Formato PCX no válido
 2023 No se pudo crear el BMP
-2024 
-2025 
-2026 
+2024  
+2025  
+2026  
 2027 Metarchivo de Windows no válido
 2028 Profundidad de bits no válida
 2029 Error en BitBlt
 2030 Búfer demasiado pequeño
 2031 La imagen tiene demasiados colores
 2032 TGA no válido
-2033 
-2034 
+2033  
+2034  
 2035 No se pudo crear el DIB
 2036 No se admite la compresión LZW
-2037 
-2038 
-2039 
-2040 
+2037  
+2038  
+2039  
+2040  
 2041 Error al establecer los bits del metarchivo de Windows
 2042 Error al obtener los bits del metarchivo de Windows
 2043 Error en la contraseña del archivo PAX
@@ -188,12 +195,12 @@
 2049 Error de cifrado
 2050 Error de compresión
 2051 Error de descompresión
-2052 
+2052  
 2053 Ancho o alto del mapa de bits no válido para el formato Wireless Bitmap (WBMP)
 2054 Etiqueta TIFF no válida
-2055 
+2055  
 2056 Formato EXIF no válido
-2057 
+2057  
 2058 No se encontró DTWIMG32.DLL
 2059 No se encontró TIFLIB16.DLL
 2060 No se encontró PNGLIB16.DLL
@@ -213,7 +220,7 @@
 2074 Ancho o alto del mapa de bits no válido para el formato ICO de Windows distinto de Vista
 2075 No se encontró TWAIN_32.DLL o el gestor de fuentes de datos TWAIN especificado, está dañado o no se pudo abrir
 2076 No se encontró TWAINDSM.DLL o el gestor de fuentes de datos TWAIN especificado, está dañado o no se pudo abrir
-2077 Directorio no válido o inexistente 
+2077 Directorio no válido o inexistente
 2078 No se pudo crear el directorio
 2079 No se encontró o no se pudo cargar la DLL de Transym OCR.
 2081 No se especificó un nombre de archivo. Utilice la opción -f
@@ -233,6 +240,8 @@
 2105 Tipo de píxel OCR inválido
 2106 Profundidad de bits OCR inválida
 2107 Error de reconocimiento OCR
+2108 Uno o más motores OCR no pudieron cerrarse correctamente
+2109 Error de inicialización del motor OCR
 2500 No se pudo abrir la fuente TWAIN
 2501 No se pudo cerrar la fuente TWAIN
 2502 Información de imagen no válida durante la adquisición
@@ -241,6 +250,11 @@
 2505 Elemento de texto PDF no válido
 2506 No se configuró la capacidad. Se utilizaron valores no válidos.
 2507 La capacidad no se puede negociar en el estado actual
+2508 No se pudieron obtener los valores de la capacidad.
+2509 Error al abrir el archivo de recursos de idioma personalizado.
+2510 Error al guardar la página de imagen
+2511 Error al guardar el archivo de imagen
+2512 No se encontraron códigos de barras
 3000 Seleccionar fuente
 3001 &Seleccionar
 3002 &Cancelar
@@ -281,6 +295,12 @@
 10005 No se pudo quitar la subclasificación de la ventana del usuario
 10006 El tipo de dispositivo y el tipo requerido de TWAIN no coinciden.
 10007 Advertencia: El tipo de compresión de archivo es desconocido o no coincide con el tipo de imagen seleccionado.
+10008 Éxito
+10009 Recurso de idioma cargado correctamente
+10010 Información
+10011 Imágenes adquiridas
+10012 Se descartó una página en blanco
+10013 Fallo
 9500 Código de condición TWAIN: Sin errores
 9501 Código de condición TWAIN: Causa del fallo desconocida
 9502 Código de condición TWAIN: No se pudo completar la operación. Memoria insuficiente.
@@ -313,11 +333,59 @@
 9601 Código de retorno TWAIN: TWRC_FAILURE
 9602 Código de retorno TWAIN: TWRC_CHECKSTATUS
 9603 Código de retorno TWAIN: TWRC_CANCEL
-9604 Código de retorno TWAIN: TWRC_DSEVENT 
+9604 Código de retorno TWAIN: TWRC_DSEVENT
 9605 Código de retorno TWAIN: TWRC_NOTDSEVENT
-9606 Código de retorno TWAIN: TWRC_XFERDONE         
-9607 Código de retorno TWAIN: TWRC_ENDOFLIST        
-9608 Código de retorno TWAIN: TWRC_INFONOTSUPPORTED 
-9609 Código de retorno TWAIN: TWRC_DATANOTAVAILABLE 
-9610 Código de retorno TWAIN: TWRC_BUSY             
-9611 Código de retorno TWAIN: TWRC_SCANNERLOCKED    
+9606 Código de retorno TWAIN: TWRC_XFERDONE
+9607 Código de retorno TWAIN: TWRC_ENDOFLIST
+9608 Código de retorno TWAIN: TWRC_INFONOTSUPPORTED
+9609 Código de retorno TWAIN: TWRC_DATANOTAVAILABLE
+9610 Código de retorno TWAIN: TWRC_BUSY
+9611 Código de retorno TWAIN: TWRC_SCANNERLOCKED
+80000 TwainSave se ejecutó con éxito.
+80001 No se especificó el nombre del archivo. La línea de comandos de TwainSave carece de la opción --filename.
+80002 No se pudo iniciar el sistema TWAIN.
+80003 No se pudo iniciar el dispositivo TWAIN. Si se usó el comando --selectdefault para abrir el dispositivo TWAIN, el dispositivo predeterminado (controlador TWAIN o hardware) está defectuoso.
+80004 No se pudo guardar el archivo correctamente.
+80005 Uno o varios argumentos de la línea de comandos son incorrectos o no válidos.
+80006 El usuario canceló TwainSave al no seleccionar un dispositivo.
+80007 Error al iniciar el proceso de adquisición desde el dispositivo.
+80008 El dispositivo no soporta imágenes en Blanco/Negro, Escala de grises, RGB, Paleta, CMY o CMYK.
+80009 Consola no disponible. Use la opción -noconsole.
+80010 TwainSave ha superado el tiempo de espera debido a que no se colocó papel en el alimentador dentro del tiempo especificado. Consulte --nouiwait y --nouiwaittime para más información.
+80011 No se pudo habilitar la interfaz de usuario de TwainSave.
+80012 TwainSave salió debido a que el archivo ya existe. Este código de retorno ocurrirá si se especifica --overwritemode 2.
+80013 El dispositivo no soporta el tipo de archivo modo 2 especificado. Consulte --filetype para tipos de archivo modo 2.
+80014 El dispositivo no soporta el modo --uionly.
+80015 No se encontró el archivo de comandos especificado por -@.
+80016 No se pudo abrir el archivo de comandos especificado por -@.
+80017 Se especificó un --filetype inválido.
+80018 Se especificó un --unitofmeasure inválido.
+80019 Se especificó un --papersize inválido.
+80020 Se especificó un --color inválido.
+80021 Se especificó una --orientation inválida.
+80022 Se especificó un --jobcontrol inválido.
+80023 
+80024 Error del intermediario de TwainSave
+80025 No se encontró la DLL de DTWAIN o no se pudo cargar.
+80026 El archivo twaininfo.txt no existe, está dañado o no es válido.
+80027 No se pudo encontrar o abrir el archivo dtwain32.ini o dtwain64.ini.
+80028 La versión de la DLL de DTWAIN no es válida.
+80029 Nombre de DLL de DTWAIN: %1 | Versión encontrada: %2 | Versión requerida: %3
+80030 Generando listado de detalles para la fuente TWAIN %1 ...
+80031 Falta una DLL de JPEG XL o una de sus dependencias, o bien su formato no es válido o su arquitectura es incompatible.
+80032 Código de retorno de TwainSave
+80033 Presione cualquier tecla para continuar...
+80034 La siguiente lista de opciones dependientes del dispositivo se generó para el dispositivo
+80035 Opciones compatibles
+80036 Opciones no compatibles
+80037 El dispositivo admite el valor
+80038 El dispositivo no admite el valor
+80039 Valores admitidos
+80040 Comprobando si el dispositivo admite la opción
+80041 El dispositivo admite el comando
+80042 El dispositivo no admite el comando
+80043 Probando el valor
+80044 Valor mínimo
+80045 Valor máximo
+80046 Incremento
+80047 Rango

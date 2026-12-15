@@ -1,13 +1,27 @@
 TwainSave version changes
 
-1.6.0.2-Update-1
+1.7.0
 
-- This revision includes corrected foreign language resource files with improved translations, grammar, and technical terminology.
-  The TwainSave executable remains unchanged. No new features or functional changes have been introduced.
-  Existing TwainSave users need only replace their foreign language resource files. No executable replacement is required.
+- Fix issue with --multipage being ignored for PDF and certain TIFF compression types.
 
-
-1.6.0.2
+- Add following TIFF formats to --filetype option:
+    tif8 (TIFF CCITT RLE compression)
+    tif9 (TIFF CCITT RLEW word-aligned compression)
+    btif8 (Big TIFF CCITT RLE compression)
+    btif9 (BIg TIFF CCITT RLEW word-aligned compression)
+- Use language specified by the --language option when outputting diagnostic information
+  and return codes in the console window, as well as customizing the "Select Source" dialog
+  box by using the --language strings within the dialog box controls (buttons, title, etc.)
+- "Select Source" dialog now shows "Select Source" in the dialog title (this will also vary depending on
+  the setting of --language).
+- Ensure that the full command option is specified on the command-line.  Previous versions of TwainSave
+  accepted "shortened" commands, for example both:
+  twainsave --colo 2
+  and
+  twainsave --color 2
+  would have been accepted.  This release will no longer allow shorter names, and will now only accept the
+  full command (in the above case, the full command is --color 2)
+1.6.0
 
 - Add JPEG-XL (--filetype jxl) and JPEG-XR (--filetype jxr) file formats.
 

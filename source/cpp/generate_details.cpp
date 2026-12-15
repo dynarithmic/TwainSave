@@ -19,7 +19,11 @@ std::string generate_details(dynarithmic::twain::twain_session* pSession, twains
         pSession = &ts;
     twain_source temp{};
     pSession->register_callback(temp, pTheApp->get_callback());
+    auto sLanguage = pTheApp->get_scanner_options().m_strLanguage;
+    auto& characteristics = pSession->get_twain_characteristics();
+    characteristics.set_language(sLanguage);
     start_twain_session(*pSession);
+    pTheApp->reload_custom_resources();
     return pSession->get_details(details_info());
 }
 

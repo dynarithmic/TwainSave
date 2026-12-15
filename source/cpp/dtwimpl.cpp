@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -227,6 +227,7 @@
     D_CLEARERRORBUFFERFUNC                        DYNDTWAIN_API::DTWAIN_ClearErrorBuffer = nullptr;
     D_CLEARPDFTEXTELEMENTSFUNC                    DYNDTWAIN_API::DTWAIN_ClearPDFTextElements = nullptr;
     D_CLEARPAGEFUNC                               DYNDTWAIN_API::DTWAIN_ClearPage = nullptr;
+    D_CLOSEOCRINTERFACEFUNC                       DYNDTWAIN_API::DTWAIN_CloseOCRInterface = nullptr;
     D_CLOSESOURCEFUNC                             DYNDTWAIN_API::DTWAIN_CloseSource = nullptr;
     D_CLOSESOURCEUIFUNC                           DYNDTWAIN_API::DTWAIN_CloseSourceUI = nullptr;
     D_CONVERTDIBTOBITMAPFUNC                      DYNDTWAIN_API::DTWAIN_ConvertDIBToBitmap = nullptr;
@@ -265,6 +266,7 @@
     D_ENABLEPRINTERFUNC                           DYNDTWAIN_API::DTWAIN_EnablePrinter = nullptr;
     D_ENABLETHUMBNAILFUNC                         DYNDTWAIN_API::DTWAIN_EnableThumbnail = nullptr;
     D_ENABLETRIPLETSNOTIFYFUNC                    DYNDTWAIN_API::DTWAIN_EnableTripletsNotify = nullptr;
+    D_ENABLEWINDOWMSGNOTIFYFUNC                   DYNDTWAIN_API::DTWAIN_EnableWindowMsgNotify = nullptr;
     D_ENDTHREADFUNC                               DYNDTWAIN_API::DTWAIN_EndThread = nullptr;
     D_ENDTWAINSESSIONFUNC                         DYNDTWAIN_API::DTWAIN_EndTwainSession = nullptr;
     D_ENUMALARMVOLUMESFUNC                        DYNDTWAIN_API::DTWAIN_EnumAlarmVolumes = nullptr;
@@ -335,6 +337,8 @@
     D_ENUMMAXBUFFERSEXFUNC                        DYNDTWAIN_API::DTWAIN_EnumMaxBuffersEx = nullptr;
     D_ENUMNOISEFILTERSFUNC                        DYNDTWAIN_API::DTWAIN_EnumNoiseFilters = nullptr;
     D_ENUMNOISEFILTERSEXFUNC                      DYNDTWAIN_API::DTWAIN_EnumNoiseFiltersEx = nullptr;
+    D_ENUMOCRENGINESFUNC                          DYNDTWAIN_API::DTWAIN_EnumOCREngines = nullptr;
+    D_ENUMOCRENGINESEXFUNC                        DYNDTWAIN_API::DTWAIN_EnumOCREnginesEx = nullptr;
     D_ENUMOCRINTERFACESFUNC                       DYNDTWAIN_API::DTWAIN_EnumOCRInterfaces = nullptr;
     D_ENUMOCRINTERFACESEXFUNC                     DYNDTWAIN_API::DTWAIN_EnumOCRInterfacesEx = nullptr;
     D_ENUMOCRSUPPORTEDCAPSFUNC                    DYNDTWAIN_API::DTWAIN_EnumOCRSupportedCaps = nullptr;
@@ -494,6 +498,9 @@
     D_GETCAPTIONFUNC                              DYNDTWAIN_API::DTWAIN_GetCaption = nullptr;
     D_GETCAPTIONAFUNC                             DYNDTWAIN_API::DTWAIN_GetCaptionA = nullptr;
     D_GETCAPTIONWFUNC                             DYNDTWAIN_API::DTWAIN_GetCaptionW = nullptr;
+    D_GETCOMPONENTPATHFUNC                        DYNDTWAIN_API::DTWAIN_GetComponentPath = nullptr;
+    D_GETCOMPONENTPATHAFUNC                       DYNDTWAIN_API::DTWAIN_GetComponentPathA = nullptr;
+    D_GETCOMPONENTPATHWFUNC                       DYNDTWAIN_API::DTWAIN_GetComponentPathW = nullptr;
     D_GETCOMPRESSIONSIZEFUNC                      DYNDTWAIN_API::DTWAIN_GetCompressionSize = nullptr;
     D_GETCOMPRESSIONTYPEFUNC                      DYNDTWAIN_API::DTWAIN_GetCompressionType = nullptr;
     D_GETCOMPRESSIONTYPEEXFUNC                    DYNDTWAIN_API::DTWAIN_GetCompressionTypeEx = nullptr;
@@ -581,9 +588,6 @@
     D_GETIMAGEINFOSTRINGAFUNC                     DYNDTWAIN_API::DTWAIN_GetImageInfoStringA = nullptr;
     D_GETIMAGEINFOSTRINGWFUNC                     DYNDTWAIN_API::DTWAIN_GetImageInfoStringW = nullptr;
     D_GETIMAGELAYOUTINFOFUNC                      DYNDTWAIN_API::DTWAIN_GetImageLayoutInfo = nullptr;
-    D_GETJXLLIBRARYPATHFUNC                       DYNDTWAIN_API::DTWAIN_GetJXLLibraryPath = nullptr;
-    D_GETJXLLIBRARYPATHAFUNC                      DYNDTWAIN_API::DTWAIN_GetJXLLibraryPathA = nullptr;
-    D_GETJXLLIBRARYPATHWFUNC                      DYNDTWAIN_API::DTWAIN_GetJXLLibraryPathW = nullptr;
     D_GETJOBCONTROLFUNC                           DYNDTWAIN_API::DTWAIN_GetJobControl = nullptr;
     D_GETJOBCONTROLEXFUNC                         DYNDTWAIN_API::DTWAIN_GetJobControlEx = nullptr;
     D_GETJPEGVALUESFUNC                           DYNDTWAIN_API::DTWAIN_GetJpegValues = nullptr;
@@ -855,6 +859,7 @@
     D_ISMSGNOTIFYENABLEDFUNC                      DYNDTWAIN_API::DTWAIN_IsMsgNotifyEnabled = nullptr;
     D_ISNOTIFYTRIPLETSENABLEDFUNC                 DYNDTWAIN_API::DTWAIN_IsNotifyTripletsEnabled = nullptr;
     D_ISOCRENGINEACTIVATEDFUNC                    DYNDTWAIN_API::DTWAIN_IsOCREngineActivated = nullptr;
+    D_ISOCRINTERFACEINITIALIZEDFUNC               DYNDTWAIN_API::DTWAIN_IsOCRInterfaceInitialized = nullptr;
     D_ISOPENSOURCESONSELECTFUNC                   DYNDTWAIN_API::DTWAIN_IsOpenSourcesOnSelect = nullptr;
     D_ISORIENTATIONSUPPORTEDFUNC                  DYNDTWAIN_API::DTWAIN_IsOrientationSupported = nullptr;
     D_ISOVERSCANSUPPORTEDFUNC                     DYNDTWAIN_API::DTWAIN_IsOverscanSupported = nullptr;
@@ -886,6 +891,7 @@
     D_ISUICONTROLLABLEFUNC                        DYNDTWAIN_API::DTWAIN_IsUIControllable = nullptr;
     D_ISUIENABLEDFUNC                             DYNDTWAIN_API::DTWAIN_IsUIEnabled = nullptr;
     D_ISUIONLYSUPPORTEDFUNC                       DYNDTWAIN_API::DTWAIN_IsUIOnlySupported = nullptr;
+    D_ISWINDOWMSGNOTIFYENABLEDFUNC                DYNDTWAIN_API::DTWAIN_IsWindowMsgNotifyEnabled = nullptr;
     D_LOADCUSTOMSTRINGRESOURCESFUNC               DYNDTWAIN_API::DTWAIN_LoadCustomStringResources = nullptr;
     D_LOADCUSTOMSTRINGRESOURCESAFUNC              DYNDTWAIN_API::DTWAIN_LoadCustomStringResourcesA = nullptr;
     D_LOADCUSTOMSTRINGRESOURCESEXFUNC             DYNDTWAIN_API::DTWAIN_LoadCustomStringResourcesEx = nullptr;
@@ -1037,6 +1043,9 @@
     D_SETCAPTIONFUNC                              DYNDTWAIN_API::DTWAIN_SetCaption = nullptr;
     D_SETCAPTIONAFUNC                             DYNDTWAIN_API::DTWAIN_SetCaptionA = nullptr;
     D_SETCAPTIONWFUNC                             DYNDTWAIN_API::DTWAIN_SetCaptionW = nullptr;
+    D_SETCOMPONENTPATHFUNC                        DYNDTWAIN_API::DTWAIN_SetComponentPath = nullptr;
+    D_SETCOMPONENTPATHAFUNC                       DYNDTWAIN_API::DTWAIN_SetComponentPathA = nullptr;
+    D_SETCOMPONENTPATHWFUNC                       DYNDTWAIN_API::DTWAIN_SetComponentPathW = nullptr;
     D_SETCOMPRESSIONTYPEFUNC                      DYNDTWAIN_API::DTWAIN_SetCompressionType = nullptr;
     D_SETCONTRASTFUNC                             DYNDTWAIN_API::DTWAIN_SetContrast = nullptr;
     D_SETCONTRASTSTRINGFUNC                       DYNDTWAIN_API::DTWAIN_SetContrastString = nullptr;
@@ -1080,9 +1089,6 @@
     D_SETHIGHLIGHTSTRINGFUNC                      DYNDTWAIN_API::DTWAIN_SetHighlightString = nullptr;
     D_SETHIGHLIGHTSTRINGAFUNC                     DYNDTWAIN_API::DTWAIN_SetHighlightStringA = nullptr;
     D_SETHIGHLIGHTSTRINGWFUNC                     DYNDTWAIN_API::DTWAIN_SetHighlightStringW = nullptr;
-    D_SETJXLLIBRARYPATHFUNC                       DYNDTWAIN_API::DTWAIN_SetJXLLibraryPath = nullptr;
-    D_SETJXLLIBRARYPATHAFUNC                      DYNDTWAIN_API::DTWAIN_SetJXLLibraryPathA = nullptr;
-    D_SETJXLLIBRARYPATHWFUNC                      DYNDTWAIN_API::DTWAIN_SetJXLLibraryPathW = nullptr;
     D_SETJOBCONTROLFUNC                           DYNDTWAIN_API::DTWAIN_SetJobControl = nullptr;
     D_SETJPEGVALUESFUNC                           DYNDTWAIN_API::DTWAIN_SetJpegValues = nullptr;
     D_SETJPEGXLQUALITYFUNC                        DYNDTWAIN_API::DTWAIN_SetJpegXLQuality = nullptr;
@@ -1499,6 +1505,7 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_ClearErrorBuffer, hModule)
           LOADFUNCTIONIMPL(DTWAIN_ClearPDFTextElements, hModule)
           LOADFUNCTIONIMPL(DTWAIN_ClearPage, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_CloseOCRInterface, hModule)
           LOADFUNCTIONIMPL(DTWAIN_CloseSource, hModule)
           LOADFUNCTIONIMPL(DTWAIN_CloseSourceUI, hModule)
           LOADFUNCTIONIMPL(DTWAIN_ConvertDIBToBitmap, hModule)
@@ -1537,6 +1544,7 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnablePrinter, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnableThumbnail, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnableTripletsNotify, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_EnableWindowMsgNotify, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EndThread, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EndTwainSession, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumAlarmVolumes, hModule)
@@ -1607,6 +1615,8 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumMaxBuffersEx, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumNoiseFilters, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumNoiseFiltersEx, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_EnumOCREngines, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_EnumOCREnginesEx, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumOCRInterfaces, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumOCRInterfacesEx, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumOCRSupportedCaps, hModule)
@@ -1766,6 +1776,9 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetCaption, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetCaptionA, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetCaptionW, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_GetComponentPath, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_GetComponentPathA, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_GetComponentPathW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetCompressionSize, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetCompressionType, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetCompressionTypeEx, hModule)
@@ -1853,9 +1866,6 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetImageInfoStringA, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetImageInfoStringW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetImageLayoutInfo, hModule)
-          LOADFUNCTIONIMPL(DTWAIN_GetJXLLibraryPath, hModule)
-          LOADFUNCTIONIMPL(DTWAIN_GetJXLLibraryPathA, hModule)
-          LOADFUNCTIONIMPL(DTWAIN_GetJXLLibraryPathW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetJobControl, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetJobControlEx, hModule)
           LOADFUNCTIONIMPL(DTWAIN_GetJpegValues, hModule)
@@ -2127,6 +2137,7 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsMsgNotifyEnabled, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsNotifyTripletsEnabled, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsOCREngineActivated, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_IsOCRInterfaceInitialized, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsOpenSourcesOnSelect, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsOrientationSupported, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsOverscanSupported, hModule)
@@ -2158,6 +2169,7 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsUIControllable, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsUIEnabled, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsUIOnlySupported, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_IsWindowMsgNotifyEnabled, hModule)
           LOADFUNCTIONIMPL(DTWAIN_LoadCustomStringResources, hModule)
           LOADFUNCTIONIMPL(DTWAIN_LoadCustomStringResourcesA, hModule)
           LOADFUNCTIONIMPL(DTWAIN_LoadCustomStringResourcesEx, hModule)
@@ -2309,6 +2321,9 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetCaption, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetCaptionA, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetCaptionW, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_SetComponentPath, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_SetComponentPathA, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_SetComponentPathW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetCompressionType, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetContrast, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetContrastString, hModule)
@@ -2352,9 +2367,6 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetHighlightString, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetHighlightStringA, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetHighlightStringW, hModule)
-          LOADFUNCTIONIMPL(DTWAIN_SetJXLLibraryPath, hModule)
-          LOADFUNCTIONIMPL(DTWAIN_SetJXLLibraryPathA, hModule)
-          LOADFUNCTIONIMPL(DTWAIN_SetJXLLibraryPathW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetJobControl, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetJpegValues, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetJpegXLQuality, hModule)

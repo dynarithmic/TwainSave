@@ -300,23 +300,6 @@ set(TEXT_RESOURCE_FILES
   ${PROJECT_SOURCE_DIR}/text_resources/twainresourcestrings_spanish.txt
   ${PROJECT_SOURCE_DIR}/text_resources/twainresourcestrings_traditional_chinese.txt
   ${PROJECT_SOURCE_DIR}/text_resources/twainresourcestrings_turkish.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_cantonese.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_dutch.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_english.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_french.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_german.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_greek.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_italian.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_japanese.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_korean.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_portuguese.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_portuguese_br.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_romanian.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_russian.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_simplified_chinese.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_spanish.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_traditional_chinese.txt
-  ${PROJECT_SOURCE_DIR}/text_resources/twaincustomresources_turkish.txt
 )
 
 set(HEADER_FILES ${PROJECT_SOURCE_DIR}/c_cpp_includes/
