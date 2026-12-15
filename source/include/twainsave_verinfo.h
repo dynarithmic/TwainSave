@@ -1,6 +1,6 @@
 /*
 This file is part of the Twainsave-opensource version
-Copyright (c) 2002-2026 Dynarithmic Software.
+Copyright (c) 2002-2027 Dynarithmic Software.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -27,7 +27,7 @@ OF THIRD PARTY RIGHTS.
 #define TWAINSAVE_MAJOR_VERSION 1
 #define TWAINSAVE_MINOR_VERSION 7
 #define TWAINSAVE_PATCH_VERSION 0
-#define TWAINSAVE_BUILDNUMBER_VERSION 1
+#define TWAINSAVE_BUILDNUMBER_VERSION 2
 
 #define TWAINSAVE_BUILD_VERSION  TWAINSAVE_STRINGER_(TWAINSAVE_BUILDNUMBER_VERSION) 
 #define TWAINSAVE_BASE_VERSION TWAINSAVE_STRINGER_(TWAINSAVE_MAJOR_VERSION) "." TWAINSAVE_STRINGER_(TWAINSAVE_MINOR_VERSION) "." TWAINSAVE_STRINGER_(TWAINSAVE_PATCH_VERSION) "." TWAINSAVE_STRINGER_(TWAINSAVE_BUILDNUMBER_VERSION)
@@ -39,7 +39,7 @@ OF THIRD PARTY RIGHTS.
 
 #define TWAINSAVE_VERINFO_COMMENTS          "TwainSave (Open Source)\0"
 #define TWAINSAVE_VERINFO_COMPANYNAME       "Dynarithmic Software\0"
-#define TWAINSAVE_VERINFO_LEGALCOPYRIGHT	"Copyright   2020-2026\0"
+#define TWAINSAVE_VERINFO_LEGALCOPYRIGHT	"Copyright   2020-2027\0"
 #define TWAINSAVE_VERINFO_PRODUCTNAME		"TwainSave (Open Source)\0"
 #define TWAINSAVE_VERINFO_ORIGINALFILENAME  "twainsave-opensource.exe\0"
 #define TWAINSAVE_VERINFO_INTERNALNAME      "twainsave-opensource.exe\0"

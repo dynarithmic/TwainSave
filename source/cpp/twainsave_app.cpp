@@ -1,6 +1,6 @@
 /*
 This file is part of the Twainsave-opensource version
-Copyright (c) 2002-2026 Dynarithmic Software.
+Copyright (c) 2002-2027 Dynarithmic Software.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -256,6 +256,7 @@ static bool constexpr is_widestringtype()
 {
     return std::is_same_v<T, std::wstring> || std::is_same_v<T, std::wstring_view>;
 }
+
 template <typename T>
 static bool constexpr is_booltype()
 {
@@ -285,6 +286,7 @@ std::wstring get_quoted(T value)
     }
     return {};
 }
+
 template <typename T, bool isRange = false>
 void options_writer(twain_source& theSource, std::string entry, const std::vector<T>& testArray, T value, bool valuefound)
 {
@@ -307,9 +309,11 @@ void options_writer(twain_source& theSource, std::string entry, const std::vecto
         if ( testIsEmpty )
             supportMsg2 = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_COMMANDUNSUPPORTED_MSG); 
     }
+
     std::wstring quotedValue;
     if (!testArray.empty())
         quotedValue = get_quoted(value);
+
     supportMsg1 += L" --" + MakeWide(entry) + L' ' + quotedValue + L" :";
     supportMsg1 += supportMsg2;
     supportMsg1 += L" (" + MakeWide(theSource.get_source_info().get_product_name()) + L")\n";
@@ -331,8 +335,8 @@ void options_writer(twain_source& theSource, std::string entry, const std::vecto
             if (!testArray.empty())
             {
                 strmOut << L":\n";
-            for (auto& v : testArray)
-            {
+                for (auto& v : testArray)
+                {
                     std::wstring sValue = get_quoted(v);
                     strmOut << L"--" << MakeWide(entry) << L' ' << sValue << L"\n";
                 }
@@ -513,6 +517,7 @@ std::pair<std::string, bool> test_twainsave_option(twain_source& theSource, // T
                 if (!bSkipEntryCheck)
                     strmOut << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_CHECKINGOPTION_MSG) 
                             << L" --" << MakeWide(entry) << L" ...\n";
+
                 // test if the source supports what we're supposed to be setting later
                 issupported = theSource.get_capability_interface().is_cap_supported(capvalue);
 
@@ -838,7 +843,15 @@ twainsave_app::parse_return_type twainsave_app::parse_options(int argc, char* ar
             ("version", po::bool_switch(&s_options.m_bShowVersion)->default_value(false), "Display program version")
             ("@", po::value< std::string >(&s_options.m_strConfigFile)->default_value(""), "Configuration file");
         po::variables_map vm2;
-        po::store(po::parse_command_line(argc, argv, *desc2, style), vm2);
+
+        po::store(
+    po::command_line_parser(argc, argv)
+            .options(*desc2)
+            .style(po::command_line_style::default_style &
+              ~po::command_line_style::allow_guessing)
+            .run(),
+        vm2);
+
         po::notify(vm2);
         m_parse_return_type = { true, vm2 };
         return m_parse_return_type;
@@ -1456,6 +1469,7 @@ int twainsave_app::start_acquisitions(twain_session* pSession)
             }
         }
 
+
         if (!s_options.m_strSelectName.empty())
             g_source = std::make_unique<twain_source>(sessionToUse->select_source(select_byname(s_options.m_strSelectName), false));
         else
@@ -1473,6 +1487,7 @@ int twainsave_app::start_acquisitions(twain_session* pSession)
             {
                 vFlags.push_back(twain_select_dialog::showcentermonitor);
                 vFlags.push_back(twain_select_dialog::useconsoleasparent);
+                vFlags.push_back(twain_select_dialog::usedefaulttitle);
             }
             else
                 twain_dialog.set_position(s_options.m_DialogConfig.m_position);
@@ -1488,7 +1503,6 @@ int twainsave_app::start_acquisitions(twain_session* pSession)
 
             twain_dialog.
                 set_parent_window(hWndParent).
-                set_title(s_options.m_DialogConfig.m_strTwainTitle).
                 set_flags(vFlags);
 
             // Show the TWAIN Select Source dialog
