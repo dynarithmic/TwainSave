@@ -1,6 +1,6 @@
 /*
 This file is part of the Twainsave-opensource version
-Copyright (c) 2002-2026 Dynarithmic Software.
+Copyright (c) 2002-2027 Dynarithmic Software.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -35,6 +35,7 @@ OF THIRD PARTY RIGHTS.
 #include <sstream>
 #include <type_traits>
 #include <unordered_map>
+#include <string_view>
 #include <algorithm>
 #include <fstream>
 #include <array>
@@ -80,6 +81,8 @@ MAPBOX_ETERNAL_CONSTEXPR const auto g_FileTypeMap = mapbox::eternal::map<stringv
     INIT_TYPE(tif5, filetype_value, tiffjpeg),
     INIT_TYPE(tif6, filetype_value, tiffdeflate),
     INIT_TYPE(tif7, filetype_value, tifflzw),
+    INIT_TYPE(tif8, filetype_value, tiffccittrle),
+    INIT_TYPE(tif9, filetype_value, tiffccittrlew),
     INIT_TYPE(btif1, filetype_value, bigtiffnocompress),
     INIT_TYPE(btif2, filetype_value, bigtiffpackbits),
     INIT_TYPE(btif3, filetype_value, bigtiffgroup3),
@@ -87,6 +90,8 @@ MAPBOX_ETERNAL_CONSTEXPR const auto g_FileTypeMap = mapbox::eternal::map<stringv
     INIT_TYPE(btif5, filetype_value, bigtiffjpeg),
     INIT_TYPE(btif6, filetype_value, bigtiffdeflate),
     INIT_TYPE(btif7, filetype_value, bigtifflzw),
+    INIT_TYPE(btif8, filetype_value, bigtiffccittrle),
+    INIT_TYPE(btif9, filetype_value, bigtiffccittrlew),
     INIT_TYPE(ps1, filetype_value, postscript1),
     INIT_TYPE(ps2, filetype_value, postscript2),
     INIT_TYPE(webp, filetype_value, googlewebp),
@@ -237,56 +242,108 @@ twain_source select_the_source(twain_session& tsession, SelectType s)
 template <typename T>
 static bool constexpr is_rangeable()
 {
-    return std::is_same<T, double>::value || std::is_same<T, int>::value;
+    return std::is_same_v<T, double> || std::is_same_v<T, int>;
 }
 
 template <typename T>
 static bool constexpr is_stringtype()
 {
-    return std::is_same<T, std::string>::value || std::is_same<T, stringview>::value;
+    return std::is_same_v<T, std::string> || std::is_same_v<T, std::string_view>;
+}
+
+template <typename T>
+static bool constexpr is_widestringtype()
+{
+    return std::is_same_v<T, std::wstring> || std::is_same_v<T, std::wstring_view>;
 }
 
 template <typename T>
 static bool constexpr is_booltype()
 {
-    return std::is_same<T, bool>::value;
+    return std::is_same_v<T, bool>;
+}
+
+template <typename T>
+std::wstring get_quoted(T value)
+{
+    if constexpr (is_stringtype<T>())
+    {
+        std::ostringstream strm;
+        strm << std::quoted(value);
+        return MakeWide(strm.str());
+    }    
+    else
+    if constexpr (is_widestringtype<T>())
+    {
+        std::wostringstream strm;
+        strm << std::quoted(value);
+        return strm.str();
+    }
+    else
+    if constexpr (std::is_arithmetic_v<T>)
+    {
+        return std::to_wstring(value);
+    }
+    return {};
 }
 
 template <typename T, bool isRange = false>
-static void options_writer(twain_source& theSource, std::string entry, const std::vector<T>& testArray, T value, bool valuefound)
+void options_writer(twain_source& theSource, std::string entry, const std::vector<T>& testArray, T value, bool valuefound)
 {
-    std::ostringstream strmOut;
-    if constexpr (is_stringtype<T>())
-        strmOut << (valuefound ? "Success!  " : "Sorry : ") << "The TWAIN device \"" << theSource.get_source_info().get_product_name() << "\" does" << (valuefound ? " " : " not ")
-        << " support the value " << std::quoted(value) << " that you are using for --" << entry << "\n";
-    else
-        strmOut << (valuefound ? "Success!  " : "Sorry : ") << "The TWAIN device \"" << theSource.get_source_info().get_product_name() << "\" does" << (valuefound ? " " : " not ")
-        << " support the value " << value << " that you are using for --" << entry << "\n";
-    if (!valuefound)
+    std::wostringstream strmOut;
+    std::wstring supportMsg1;
+    std::wstring supportMsg2;
+    auto pSession = theSource.get_session();
+    bool testIsEmpty = testArray.empty();
+    if (valuefound)
     {
-        strmOut << "\nThe allowable values for --" << entry << " are as follows";
+        supportMsg1 = twain_session::get_resource_string_wide(DTWAIN_RESOURCE_SUCCESS_TEXT);
+        supportMsg2 = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_DEVICESUPPORTED_MSG2); 
+        if ( testIsEmpty )
+            supportMsg2 = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_COMMANDSUPPORTED_MSG); 
+    }
+    else
+    {
+        supportMsg1 = twain_session::get_resource_string_wide(DTWAIN_RESOURCE_FAILURE_TEXT);
+        supportMsg2 = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_DEVICEUNSUPPORTED_MSG2); 
+        if ( testIsEmpty )
+            supportMsg2 = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_COMMANDUNSUPPORTED_MSG); 
+    }
+
+    std::wstring quotedValue;
+    if (!testArray.empty())
+        quotedValue = get_quoted(value);
+
+    supportMsg1 += L" --" + MakeWide(entry) + L' ' + quotedValue + L" :";
+    supportMsg1 += supportMsg2;
+    supportMsg1 += L" (" + MakeWide(theSource.get_source_info().get_product_name()) + L")\n";
+    strmOut << supportMsg1;
+    if (!valuefound && !testIsEmpty)
+    {
+        strmOut << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_DEVICESUPPORTEDVALUES_MSG);
         if constexpr (isRange && is_rangeable<T>())
         {
-            strmOut << " (as a range):\n";
+            strmOut << L" (" 
+                << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_RANGE_MSG) << L"):\n";
             twain_range<double> testRangeX(testArray);
-            strmOut << "Minimum Value: " << testRangeX.get_min() << "\n";
-            strmOut << "Maximum Value: " << testRangeX.get_max() << "\n";
-            strmOut << "Step Value: " << testRangeX.get_step() << "\n";
+            strmOut << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_MINVALUE_MSG) << L": " << testRangeX.get_min() << L"\n";
+            strmOut << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_MAXVALUE_MSG) << L": " << testRangeX.get_max() << L"\n";
+            strmOut << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_STEPVALUE_MSG) << L": " << testRangeX.get_step() << L"\n";
         }
         else
         {
-            strmOut << ":\n";
-            for (auto& v : testArray)
+            if (!testArray.empty())
             {
-                if constexpr (is_stringtype<T>())
-                    strmOut << std::quoted(v) << "\n";
-                else
-                    strmOut << v << "\n";
+                strmOut << L":\n";
+                for (auto& v : testArray)
+                {
+                    std::wstring sValue = get_quoted(v);
+                    strmOut << L"--" << MakeWide(entry) << L' ' << sValue << L"\n";
+                }
             }
         }
     }
-    std::wstring outWide = MakeWide(strmOut.str());
-    WriteUnicodeConsole(outWide, true);
+    WriteUnicodeConsole(strmOut.str(), true);
 }
 
 template <typename T>
@@ -294,13 +351,11 @@ struct RangeCharacteristicTester
 {
     static void test(twain_source& theSource, std::string entry, T value, int capvalue = 0)
     {
-        std::ostringstream strmOut;
+        std::wostringstream strmOut;
         // now test if the device can actually use the value set
         std::vector<T> testArray;
-        if constexpr (is_stringtype<T>())
-            strmOut << "Testing if " << std::quoted(value) << " can be used...\n";
-        else
-            strmOut << "Testing if " << value << " can be used...\n";
+        auto testStr = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_TESTING_MSG);
+        strmOut << get_quoted(value) << L" ...";
 
         // Get all the values supported
         testArray = theSource.get_capability_interface().get_cap_values<decltype(testArray)>(capvalue, capability_interface::get());
@@ -313,8 +368,6 @@ struct RangeCharacteristicTester
         else
             // Not a range, so the values in the array are discrete values that can be tested with value
             options_writer(theSource, entry, testArray, value, std::find(testArray.begin(), testArray.end(), value) != testArray.end());
-        std::wstring sOut = MakeWide(strmOut.str());
-        WriteUnicodeConsole(sOut, true);
     }
 };
 
@@ -325,9 +378,10 @@ struct GenericCharacteristicTester
     {
         // now test if the device can actually use the value set
         std::vector<T> testArray;
-        std::ostringstream strmOut;
-        strmOut << "Testing if " << value << " can be used...\n";
-        std::wstring sOut = MakeWide(strmOut.str());
+        std::wostringstream strmOut;
+        strmOut << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_TESTING_MSG) << 
+            L" " << get_quoted(value) << L"...\n";
+        std::wstring sOut = strmOut.str();
         WriteUnicodeConsole(sOut, true);
         testArray = theSource.get_capability_interface().get_cap_values<decltype(testArray)>(capvalue, capability_interface::get());
         options_writer(theSource, entry, testArray, value, std::find(testArray.begin(), testArray.end(), value) != testArray.end());
@@ -337,13 +391,12 @@ struct GenericCharacteristicTester
 template <typename K, typename V, typename mapType = std::map<K, V>>
 bool MapCharacteristicTester(twain_source& theSource, std::string entry, mapType& testMap, const K& value, int capvalue)
 {
-    std::ostringstream strmOut;
+    std::wostringstream strmOut;
     std::vector<V> testArray;
-    if constexpr (is_stringtype<K>())
-        strmOut << "Testing if " << std::quoted(value) << " can be used...\n";
-    else
-        strmOut << "Testing if " << value << " can be used...\n";
-    std::wstring sOut = MakeWide(strmOut.str());
+    auto testStr = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_TESTING_MSG);
+
+    strmOut << testStr << L" " << get_quoted(value) << L" ...\n";
+    std::wstring sOut = strmOut.str();
     WriteUnicodeConsole(sOut, true);
     auto iterForMapKey = testMap.find(value);
     testArray = theSource.get_capability_interface().get_cap_values<decltype(testArray)>(capvalue, capability_interface::get());
@@ -458,11 +511,13 @@ std::pair<std::string, bool> test_twainsave_option(twain_source& theSource, // T
     {
         if (bSkipEntryCheck || !iter->second.defaulted())
         {
-            std::ostringstream strmOut;
+            std::wostringstream strmOut;
             if (capvalue)
             {
                 if (!bSkipEntryCheck)
-                    strmOut << "Checking if device supports --" << entry << " ...\n";
+                    strmOut << twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_CHECKINGOPTION_MSG) 
+                            << L" --" << MakeWide(entry) << L" ...\n";
+
                 // test if the source supports what we're supposed to be setting later
                 issupported = theSource.get_capability_interface().is_cap_supported(capvalue);
 
@@ -472,23 +527,23 @@ std::pair<std::string, bool> test_twainsave_option(twain_source& theSource, // T
                     if (!additionalTest.testCapOnly)
                         issupported = BoolCharacteristicTester::test(theSource, capvalue);
                     if (!bSkipEntryCheck)
-                        strmOut << (issupported ? "Success!  " : "Sorry: ") << "The TWAIN device \"" << theSource.get_source_info().get_product_name() << "\" does" << (issupported ? " " : " not ")
-                        << "support the \"--" << entry << "\" option\n";
+                    {
+                        options_writer(theSource, entry, {}, 0, issupported);
+                    }
                 }
                 else
                 // Test for the value only if we are not doing map testing
                 if (!bSkipEntryCheck && !additionalTest.testMapValue)
                 {
-                    strmOut << (issupported ? "Success!  " : "Sorry: ") << "The TWAIN device \"" << theSource.get_source_info().get_product_name() << "\" does" << (issupported ? " " : " not ")
-                        << "support the \"--" << entry << "\" option\n";
+                    options_writer(theSource, entry, {}, 0, issupported);
                     if (issupported)
                         ValueTester::test(theSource, entry, value, capvalue);
                 }
             }
+            std::wstring underLines = L"\n";
             if (!bSkipEntryCheck && !additionalTest.testMapValue)
-                strmOut << std::string(120, '-') << "\n";
-            std::wstring sOut = MakeWide(strmOut.str());
-            WriteUnicodeConsole(sOut, true);
+                underLines = L"\n" + std::wstring(120, L'-') + L"\n";
+            WriteUnicodeConsole(underLines, true);
         }
     }
     return { entry, issupported };
@@ -496,7 +551,7 @@ std::pair<std::string, bool> test_twainsave_option(twain_source& theSource, // T
 
 static std::string resolve_extension(std::string filetype)
 {
-    if (boost::starts_with(filetype, "tif"))
+    if (boost::starts_with(filetype, "tif") || boost::starts_with(filetype, "btif"))
         return "tif";
     else
     if (boost::starts_with(filetype, "ps"))
@@ -636,8 +691,59 @@ twainsave_app::twainsave_app()
     m_tsCallback.setapp(this);
 }
 
+
+namespace po = boost::program_options;
+
+namespace
+{
+    std::string get_requested_language(int argc, char* argv[])
+    {
+        constexpr std::string_view option = "--language";
+        constexpr std::string_view prefix = "--language=";
+
+        for (int i = 1; i < argc; ++i)
+        {
+            const std::string_view arg(argv[i]);
+
+            if (arg == "--")
+                break;
+
+            if (arg == option)
+            {
+                if (i + 1 < argc)
+                {
+                    const std::string_view value(argv[i + 1]);
+
+                    if (!value.empty() && value.front() != '-')
+                        return std::string(value);
+                }
+            }
+            else if (arg.substr(0, prefix.size()) == prefix)
+            {
+                return std::string(arg.substr(prefix.size()));
+            }
+        }
+        return "english";
+    }
+}
+
 twainsave_app::parse_return_type twainsave_app::parse_options(int argc, char* argv[])
 {
+    // Get the language
+    auto lang = get_requested_language(argc, argv);
+
+    // Load the custom string resources now
+    if (!lang.empty())
+    {
+        twain_session tempSession(startup_mode::none);
+        if (tempSession.start_minimal())
+        {
+            tempSession.set_language_resource(lang);
+            reload_custom_resources();
+        }
+    }
+
+    // Now officially parse all of the other options
     boost::uuids::uuid uuid = boost::uuids::random_generator()();
     default_name = boost::uuids::to_string(uuid);
     descript_name = default_name;
@@ -709,7 +815,7 @@ twainsave_app::parse_return_type twainsave_app::parse_options(int argc, char* ar
             ("pdfownerpass", po::value< std::string >(&pdf_commands.m_strOwnerPass)->default_value(""), "Sets the PDF owner password")
             ("pdfuserpass", po::value< std::string >(&pdf_commands.m_strUserPass)->default_value(""), "Sets the PDF user password")
             ("pdfrandowner", po::bool_switch(&pdf_commands.m_bRandomOwner)->default_value(false), "Use random PDF owner password.  Cannot be used with --pdfownerpass")
-            ("pdfranduser", po::bool_switch(&pdf_commands.m_bRandomUser)->default_value(false), "Use random PDF Userr password.  Cannot be used with --pdfuserpass")
+            ("pdfranduser", po::bool_switch(&pdf_commands.m_bRandomUser)->default_value(false), "Use random PDF User password.  Cannot be used with --pdfuserpass")
             ("pdfpermit", po::value< std::string >(&pdf_commands.m_strPermissions)->default_value(""), "PDF permissions allowed for encrypted files")
             ("pdfsize", po::value< std::string >(&pdf_commands.m_strPaperSize)->default_value("letter"), "PDF Paper size.  Default is \"letter\"")
             ("pdfquality", po::value< int >(&pdf_commands.m_quality)->default_value(60), "set the JPEG quality factor for PDF files")
@@ -737,7 +843,15 @@ twainsave_app::parse_return_type twainsave_app::parse_options(int argc, char* ar
             ("version", po::bool_switch(&s_options.m_bShowVersion)->default_value(false), "Display program version")
             ("@", po::value< std::string >(&s_options.m_strConfigFile)->default_value(""), "Configuration file");
         po::variables_map vm2;
-        po::store(po::parse_command_line(argc, argv, *desc2, style), vm2);
+
+        po::store(
+    po::command_line_parser(argc, argv)
+            .options(*desc2)
+            .style(po::command_line_style::default_style &
+              ~po::command_line_style::allow_guessing)
+            .run(),
+        vm2);
+
         po::notify(vm2);
         m_parse_return_type = { true, vm2 };
         return m_parse_return_type;
@@ -1164,6 +1278,14 @@ bool twainsave_app::check_device_options(bool doOptionCheck)
 
         if (doOptionCheck)
         {
+            auto sHeaderMsg = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_DEVICEOPTIONLIST_MSG);
+            sHeaderMsg += L" ";
+            sHeaderMsg += get_quoted(MakeWide(g_source->get_source_info().get_product_name()));
+            sHeaderMsg += L"\n\n";
+            auto sSupportedMsg = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_DEVICESUPPORTED_MSG);
+            auto sUnsupportedMsg = twain_session::get_resource_string_wide(DTWAIN_USERRES_START + RETURN_DEVICEUNSUPPORTED_MSG);
+            sSupportedMsg += L":\n";
+            sUnsupportedMsg += L":\n";
             for (auto& pr : varmap)
                 mapOptions.insert({ pr.first, true });
 
@@ -1173,13 +1295,13 @@ bool twainsave_app::check_device_options(bool doOptionCheck)
                 vOptionCheck.push_back(pr);
 
             auto iter = std::stable_partition(vOptionCheck.begin(), vOptionCheck.end(), [&](auto& pr) { return pr.second; });
-            std::ostringstream strmOut;
-            strmOut << "For device: \"" << g_source->get_source_info().get_product_name() << "\", the following device-dependent option list was generated : \n\n";
-            strmOut << "Supported option(s):\n";
-            std::for_each(vOptionCheck.begin(), iter, [&](auto& pr) { strmOut << "--" << pr.first << "\n"; });
-            strmOut << "\nUnsupported option(s):\n";
-            std::for_each(iter, vOptionCheck.end(), [&](auto& pr) { strmOut << "--" << pr.first << "\n"; });
-            std::wstring sOut = MakeWide(strmOut.str());
+            std::wostringstream strmOut;
+            strmOut << sHeaderMsg;
+            strmOut << sSupportedMsg;
+            std::for_each(vOptionCheck.begin(), iter, [&](auto& pr) { strmOut << L"--" << MakeWide(pr.first) << L"\n"; });
+            strmOut << L"\n" << sUnsupportedMsg; 
+            std::for_each(iter, vOptionCheck.end(), [&](auto& pr) { strmOut << L"--" << MakeWide(pr.first) << L"\n"; });
+            std::wstring sOut = strmOut.str();
             WriteUnicodeConsole(sOut, true);
             s_options.set_return_code(RETURN_OK);
             return false;
@@ -1347,6 +1469,7 @@ int twainsave_app::start_acquisitions(twain_session* pSession)
             }
         }
 
+
         if (!s_options.m_strSelectName.empty())
             g_source = std::make_unique<twain_source>(sessionToUse->select_source(select_byname(s_options.m_strSelectName), false));
         else
@@ -1364,6 +1487,7 @@ int twainsave_app::start_acquisitions(twain_session* pSession)
             {
                 vFlags.push_back(twain_select_dialog::showcentermonitor);
                 vFlags.push_back(twain_select_dialog::useconsoleasparent);
+                vFlags.push_back(twain_select_dialog::usedefaulttitle);
             }
             else
                 twain_dialog.set_position(s_options.m_DialogConfig.m_position);
@@ -1379,7 +1503,6 @@ int twainsave_app::start_acquisitions(twain_session* pSession)
 
             twain_dialog.
                 set_parent_window(hWndParent).
-                set_title(s_options.m_DialogConfig.m_strTwainTitle).
                 set_flags(vFlags);
 
             // Show the TWAIN Select Source dialog
@@ -1575,8 +1698,8 @@ void twainsave_app::reload_custom_resources()
 {
     for (int curError = DTWAIN_USERRES_START; curError < DTWAIN_USERRES_START + RETURN_CODE_LAST; ++curError)
     {
-        wchar_t szRes[1024];
-        LONG numChars = API_INSTANCE DTWAIN_GetResourceStringW(curError, szRes, 1024);
+        wchar_t szRes[DTWAIN_USERRES_MAXSIZE + 1];
+        LONG numChars = API_INSTANCE DTWAIN_GetResourceStringW(curError, szRes, DTWAIN_USERRES_MAXSIZE);
         if ( numChars > 0 )
             s_options.m_ReturnCodesMap[curError - DTWAIN_USERRES_START] = szRes;
     }
@@ -1612,40 +1735,6 @@ static std::wstring UTF8ToWide(const std::string& utf8)
         return {};
 
     return result;
-}
-
-void twainsave_app::load_language_strings()
-{
-    if (s_options.m_strLanguage.empty())
-        return;
-
-    // Open the custom resource language file
-    std::string resFileName = ".\\twaincustomresources_" + s_options.m_strLanguage + ".txt";
-
-    std::ifstream resFile(resFileName);
-
-    if (resFile)
-    {
-        std::string sLine;
-        std::string sText;
-
-        while (std::getline(resFile, sLine))
-        {
-            std::istringstream strm(sLine);
-
-            int nLine = 0;
-
-            if (!(strm >> nLine))
-                continue;
-
-            std::getline(strm, sText);
-
-            // Convert UTF-8 text to UTF-16
-            std::wstring wideText = UTF8ToWide(sText);
-
-            s_options.m_ReturnCodesMap[nLine - DTWAIN_USERRES_START] = std::move(wideText);
-        }
-    }
 }
 
 bool start_twain_session(twain_session& pSession, bool start_minimal /* = false */)
@@ -1726,7 +1815,8 @@ int twainsave_app::STFCallback::transferready(twain_source& source)
 int twainsave_app::STFCallback::sourcedetails(twain_source& source)
 {
     std::wstring msg = WIDEN("\"") + MakeWide(source.get_source_name()) + WIDEN("\"");
-    std::wstring retcode_msg = m_pTheApp->get_resource_string(RETURN_GENERATEDETAILS_MSG).second;
+    auto theSession = source.get_session();
+    std::wstring retcode_msg = theSession->get_resource_string_wide(DTWAIN_USERRES_START + RETURN_GENERATEDETAILS_MSG);
     std::wstring msg_formatted = dynarithmic::twain::format_percent_args<std::wstring>(retcode_msg, { msg });
     msg_formatted += WIDEN("\n");
     WriteUnicodeConsole(msg_formatted, true);

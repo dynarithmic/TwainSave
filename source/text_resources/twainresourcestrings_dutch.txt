@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY bevat geen waarden
 1018 Ongeldig afbeeldingsbestandsformaat opgegeven
 1019 Ongeldige DIB-pagina
-1020 De bron is momenteel bezig met het verwerven van een afbeelding
+1020 Kan de TWAIN-sessie niet beëindigen. De TWAIN-bron is momenteel bezig met het verwerven van afbeeldingen of de gebruikersinterface is actief.
 1021 Ongeldige parameter doorgegeven
 1022 Ongeldig bereik opgegeven: controleer de boven- en ondergrens of de stapgrootte
 1023 Kan de TWAIN-gebruikersinterface niet starten. Apparaatfout of de acquisitie vereist een gebruikersinterface.
@@ -83,7 +83,7 @@
 1066 Dubbele resource-ID gevonden
 1067 Waarde van uitgebreide afbeeldingsinformatie niet beschikbaar
 1068 Ongeldige bitmap geretourneerd door de TWAIN-bron (TWAINDSM 2.x)
-1069 Geen afbeeldingen verworven.
+1069 Geen afbeeldingen verworven.  De beeldverwerving is geannuleerd.
 1070 Fout bij het resamplen van de afbeelding
 1071 Onbekende TWAIN-retourcode
 1072 Onbekende TWAIN-conditiecode
@@ -108,6 +108,13 @@
 1091 De TWAIN-sessie is momenteel actief
 1092 Voor deze bewerking is TWAIN DSM 2.x of hoger vereist
 1093 De TWON_ENUMERATOR-container is niet gebruikt voor deze bewerking.
+1094 Een JPEG XL-DLL of een afhankelijkheid ontbreekt, heeft een ongeldig formaat of een incompatibele architectuur.
+1095 De JPEG XL-bibliotheek is al geladen in de procesruimte van de DTWAIN-DLL.
+1096 Er is een ongeldig bestandspad opgegeven.
+1097 DTWAIN kon het interne Windows-meldingsbericht niet registreren. De TWAIN-sessie kon niet worden gestart.
+1098 De aangepaste taalbron is momenteel in gebruik
+1099 De aangepaste taalbron is niet geladen
+
 1100 TWAIN-conditiecode: Kan de bewerking niet voltooien. Onvoldoende geheugen.
 1101 TWAIN-conditiecode: Geen fout
 1102 TWAIN-conditiecode: Onbekende oorzaak van de fout
@@ -136,7 +143,7 @@
 1126 TWAIN-conditiecode: Bewerking mislukt (document te licht)
 1127 TWAIN-conditiecode: Bewerking mislukt (document te donker)
 1128 TWAIN-conditiecode: Bewerking mislukt (de bron heeft niets om vast te leggen voor overdracht)
-2000 
+2000  
 2001 Onvoldoende geheugen
 2002 Kan het bestand niet openen
 2003 Fout bij het lezen van het bestand
@@ -144,39 +151,39 @@
 2005 Ongeldige parameter opgegeven voor de bitmapfunctie
 2006 Ongeldig BMP-bestand
 2007 Ongeldig BMP-bestand met RLE
-2008 
+2008  
 2009 Ongeldig JPEG-formaat
 2010 Ongeldige apparaatcontext
 2011 Ongeldige DIB
-2012 
+2012  
 2013 Geen resourcefout
-2014 
+2014  
 2015 Ongeldig PNG-bestand
 2016 Kan het PNG-bestand niet maken
 2017 Interne fout
 2018 Ongeldig lettertype
-2019 
+2019  
 2020 Ongeldig TIFF-bestand
 2021 TIFF-compressie met LZW wordt niet ondersteund
 2022 Ongeldig PCX-formaat
 2023 Kan geen BMP-bestand maken
-2024 
-2025 
-2026 
+2024  
+2025  
+2026  
 2027 Ongeldig Windows-metabestand
 2028 Ongeldige bitdiepte
 2029 BitBlt mislukt
 2030 Buffer te klein
 2031 De afbeelding heeft te veel kleuren
 2032 Ongeldige TGA
-2033 
-2034 
+2033  
+2034  
 2035 Kan geen DIB maken
 2036 LZW-compressie wordt niet ondersteund
-2037 
-2038 
-2039 
-2040 
+2037  
+2038  
+2039  
+2040  
 2041 Fout bij het instellen van de bits van het Windows-metabestand
 2042 Fout bij het ophalen van de bits van het Windows-metabestand
 2043 Fout in het wachtwoord van het PAX-bestand
@@ -188,12 +195,12 @@
 2049 Fout bij versleuteling
 2050 Compressiefout
 2051 Decompressiefout
-2052 
+2052  
 2053 Ongeldige bitmapbreedte of -hoogte voor het Wireless Bitmap-formaat (WBMP)
 2054 Ongeldige TIFF-tag
-2055 
+2055  
 2056 Ongeldig EXIF-formaat
-2057 
+2057  
 2058 DTWIMG32.DLL niet gevonden
 2059 TIFLIB16.DLL niet gevonden
 2060 PNGLIB16.DLL niet gevonden
@@ -233,6 +240,8 @@
 2105 Ongeldig OCR-pixeltype
 2106 Ongeldige OCR-bitdiepte
 2107 OCR-herkenningsfout
+2108 Een of meer OCR-engines konden niet worden afgesloten
+2109 Initialisatie van de OCR-engine mislukt
 2500 Kan TWAIN-bron niet openen
 2501 Kan TWAIN-bron niet sluiten
 2502 Ongeldige afbeeldingsinformatie bij het verwerven van de afbeelding
@@ -241,6 +250,11 @@
 2505 Ongeldig PDF-tekstelement
 2506 De capaciteit is niet ingesteld. Er zijn ongeldige waarden gebruikt.
 2507 De capaciteit kan in de huidige toestand niet worden onderhandeld.
+2508 De waarden van de capaciteit konden niet worden opgehaald.
+2509 Fout bij het openen van het aangepaste taalresourcebestand.
+2510 Fout bij het opslaan van een afbeeldingspagina
+2511 Fout bij het opslaan van het afbeeldingsbestand
+2512 Geen barcodes gevonden
 3000 Bron selecteren
 3001 &Selecteren
 3002 &Annuleren
@@ -281,6 +295,12 @@
 10005 Kan de subclassing van het gebruikersvenster niet ongedaan maken
 10006 Het apparaattype komt niet overeen met het door TWAIN vereiste type.
 10007 Waarschuwing: het bestandscompressietype is onbekend of komt niet overeen met het gekozen afbeeldingstype.
+10008 Geslaagd
+10009 Taalresource is succesvol geladen
+10010 Informatie
+10011 Afbeeldingen verworven
+10012 Een lege pagina is verwijderd
+10013 Mislukt
 9500 TWAIN-conditiecode: Geen fout
 9501 TWAIN-conditiecode: Onbekende oorzaak van de fout
 9502 TWAIN-conditiecode: Kan de bewerking niet voltooien. Onvoldoende geheugen.
@@ -321,3 +341,51 @@
 9609 TWAIN-retourcode: TWRC_DATANOTAVAILABLE 
 9610 TWAIN-retourcode: TWRC_BUSY             
 9611 TWAIN-retourcode: TWRC_SCANNERLOCKED    
+80000 TwainSave is succesvol uitgevoerd.
+80001 Geen bestandsnaam opgegeven. De optie --filename ontbreekt op de opdrachtregel van TwainSave.
+80002 Kan TWAIN-systeem niet starten.
+80003 Kan TWAIN-apparaat niet starten. Als de --selectdefault opdracht is gebruikt om het TWAIN-apparaat te openen, is het standaardapparaat (TWAIN-stuurprogramma of hardware) defect.
+80004 Kan bestand niet succesvol opslaan.
+80005 Slechte of ongeldige opdrachtregelparameter(s).
+80006 Gebruiker heeft TwainSave geannuleerd door geen apparaat te selecteren.
+80007 Fout bij het starten van het acquisitieproces vanaf het apparaat.
+80008 Apparaat ondersteunt geen Zwart/Wit, Grijswaarden, RGB, Palet, CMY of CMYK afbeeldingen.
+80009 Console niet beschikbaar. Gebruik de -noconsole optie.
+80010 De wachttijd van TwainSave is verstreken omdat er binnen de opgegeven tijd geen papier in de papierinvoer is geplaatst. Zie --nouiwait en --nouiwaittime voor meer informatie.
+80011 TwainSave gebruikersinterface kon niet worden ingeschakeld.
+80012 TwainSave is gestopt omdat het bestand al bestaat. Deze retourcode treedt op als --overwritemode 2 is opgegeven.
+80013 Apparaat ondersteunt het opgegeven bestandstype van modus 2 niet. Zie --filetype voor bestandstypen van modus 2.
+80014 Apparaat ondersteunt de --uionly modus niet.
+80015 Opdrachtbestand opgegeven met -@ is niet gevonden.
+80016 Opdrachtbestand opgegeven met -@ kon niet worden geopend.
+80017 Ongeldige --filetype is opgegeven.
+80018 Ongeldige --unitofmeasure is opgegeven.
+80019 Ongeldige --papersize is opgegeven.
+80020 Ongeldige --color is opgegeven.
+80021 Ongeldige --orientation is opgegeven.
+80022 Ongeldige --jobcontrol is opgegeven.
+80023 
+80024 TwainSave broker fout
+80025 DTWAIN DLL niet gevonden of kon niet worden geladen.
+80026 Het bestand twaininfo.txt ontbreekt, is beschadigd of is ongeldig.
+80027 Kon dtwain32.ini- of dtwain64.ini-bestand niet vinden of openen.
+80028 DTWAIN DLL-versie is niet geldig.
+80029 DTWAIN DLL-naam: %1 | Gevonden versie: %2 | Vereiste versie: %3
+80030 Gedetailleerde lijst voor TWAIN-bron %1 wordt gegenereerd ...
+80031 Een JPEG XL-DLL of een afhankelijk onderdeel ontbreekt, heeft een ongeldige indeling of een incompatibele architectuur.
+80032 TwainSave-retourcode
+80033 Druk op een willekeurige toets om door te gaan...
+80034 De volgende apparaatafhankelijke optielijst is gegenereerd voor apparaat
+80035 Ondersteunde opties
+80036 Niet-ondersteunde opties
+80037 Het apparaat ondersteunt de waarde
+80038 Het apparaat ondersteunt de waarde niet
+80039 Ondersteunde waarden
+80040 Controleren of het apparaat de optie ondersteunt
+80041 Het apparaat ondersteunt de opdracht
+80042 Het apparaat ondersteunt de opdracht niet
+80043 Waarde testen
+80044 Minimumwaarde
+80045 Maximumwaarde
+80046 Stapgrootte
+80047 Bereik
