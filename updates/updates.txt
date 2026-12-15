@@ -9,7 +9,23 @@ TwainSave version changes
     btif9 (BIg TIFF CCITT RLEW word-aligned compression)
 
 - Use language specified by the --language option when outputting diagnostic information
-  and return codes in the console window.
+  and return codes in the console window, as well as customizing the "Select Source" dialog
+  box by using the --language strings within the dialog box controls (buttons, title, etc.)
+
+- "Select Source" dialog now shows "Select Source" in the dialog title (this will also vary depending on
+  the setting of --language).
+
+- Ensure that the full command option is specified on the command-line.  Previous versions of TwainSave
+  accepted "shortened" commands, for example both:
+
+  twainsave --colo 2
+
+  and
+
+  twainsave --color 2
+
+  would have been accepted.  This release will no longer allow shorter names, and will now only accept the
+  full command (in the above case, the full command is --color 2)
 
 
 1.6.0
