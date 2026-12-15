@@ -21,6 +21,7 @@ TwainSave version changes
   twainsave --color 2
   would have been accepted.  This release will no longer allow shorter names, and will now only accept the
   full command (in the above case, the full command is --color 2)
+
 1.6.0
 
 - Add JPEG-XL (--filetype jxl) and JPEG-XR (--filetype jxr) file formats.
