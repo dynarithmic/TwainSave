@@ -1,7 +1,7 @@
 TwainSave version changes
 
 1.7.0
-
+- Fix issue with --multipage being ignored for PDF and certain TIFF compression types.
 - Add following TIFF formats to --filetype option:
     tif8 (TIFF CCITT RLE compression)
     tif9 (TIFF CCITT RLEW word-aligned compression)
